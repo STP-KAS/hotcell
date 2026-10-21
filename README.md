@@ -25,7 +25,7 @@ Your hotcell balance just says your client landed that many covenant spends. Not
 | Field | Value |
 | --- | --- |
 | Name | `hotcell` (no ticker or decimals on chain; by convention the ticker is `HOTCELL` and decimals are 0) |
-| Standard | KCC-20 (Last Call), app `KCC20PublicMint`, argent-lang/kcc20-reference `c8a08711`, contracts unchanged |
+| Standard | KCC-20 (Final, kccs 21 Oct 2026), app `KCC20PublicMint`, argent-lang/kcc20-reference `c8a08711`, contracts unchanged |
 | Extension commitment | BLAKE3(`hotcell`) = `7c0b0bfc259103c0dfc9869dfa14ec23cda935978bec1dde6d837ea8313f5b8c` |
 | Launch path | `launch::hotcell-v1` |
 | Covenant id | `a549ffb3ae3c030ce888a514c731f6b3dc3aad469c28763ef60c482540d13aa7` |
@@ -60,7 +60,7 @@ Only convention, not enforced:
 - Throughput is low by design. A single cell takes one spend per chain step, and storage mass limits it to about 6 mints per block with a 1 tKAS carrier. That is the drill, but it means hotcell is not a load generator.
 - Griefing is possible. Anyone can flood the cell at a high fee and crowd out everyone else for as long as they pay. On TN10 that costs nothing real. On mainnet the same pattern would cost real money. That is the lesson, not a security guarantee.
 - On TN10, fees are paid in worthless tKAS. hotcell shows the mechanics, not attack cost.
-- KCC-20 is Last Call, not Final, and the reference is not audited. Mint and transfer rules may change before Final. Treat this family as disposable.
+- KCC-20 is Final on kaspanet/kccs (#41 `9dec4a04`, 21 Oct 2026; only the Status line changed from the Last Call text `3fbec524`). argent-lang/kcc20-reference master is now `27f8403f` (#3 added minter/seed rebalancing; the KCC20 transfer contract is unchanged from `c8a08711`). This family was deployed from `c8a08711`. The reference is not audited. Treat this family as disposable.
 - It is not a faucet, a reward, a badge of honour or an airdrop. The [sixpack.wtf](https://sixpack.wtf) square already has its own TN10 faucet and in-page mint book. hotcell does not copy either: it is a real covenant on L1, and it pays nothing.
 
 ## How a developer uses it
